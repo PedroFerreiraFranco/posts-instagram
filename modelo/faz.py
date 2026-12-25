@@ -2,8 +2,8 @@
 Preparo: npm i @fontsource/poppins @fontsource-variable/inter (nesta pasta), pip install playwright opencv-python-headless numpy
 Uso: python3 modelo/faz.py <pasta do post>. A pasta tem um laminas.py com a lista L (uma string por lâmina); as imagens saem na mesma pasta.
 Para um post novo, crie a pasta com o seu laminas.py. Se o Chrome não estiver em /usr/bin/google-chrome, defina CHROME.
-Funções prontas: tit (título com 2ª linha em gradiente), item (linha numerada), classe c (cartão), g (gradiente), v (verde), s (cinza), fonte (linha de fonte no rodapé).
-Regra: a última lâmina leva sempre pedroffranco.com."""
+Funções prontas: tit (título com 2ª linha em gradiente), item (linha numerada), classe c (cartão), g (gradiente), v (verde), s (cinza), fonte (linha pequena, só na capa se precisar), barra (percentagem).
+Regras: a última lâmina leva sempre pedroffranco.com; as fontes vão na legenda; a foto (recorte.png) é opcional e aparece no máximo uma vez por post."""
 import os,sys
 AQUI=os.path.dirname(os.path.abspath(__file__)); SAIDA=os.path.abspath(sys.argv[1])
 from playwright.sync_api import sync_playwright
@@ -24,7 +24,9 @@ def lamina(i,corpo):
 <svg class="a" width="1080" height="1350" style="left:0;top:0"><polyline points="{pts}" fill="none" stroke="rgba(20,247,161,.38)" stroke-width="5"/><circle cx="{dx}" cy="{y(dx+i*1080)}" r="34" fill="#14F7A1" opacity=".2"/><circle cx="{dx}" cy="{y(dx+i*1080)}" r="16" fill="#14F7A1"/></svg>
 {corpo}<div class="a" style="left:80px;top:1272px;font-size:30px;font-weight:700;font-family:Poppins;letter-spacing:-.03em">Pedro<span class="v">.</span>Franco</div><div class="a s" style="right:80px;top:1274px;font-size:28px;font-weight:600">{i+1}/{N}{"" if i==N-1 else " &nbsp;→"}</div>'''
 def tit(a,b="",top=110,f=108): return f'<div class="a t" style="left:76px;right:60px;top:{top}px;font-size:{f}px">{a}{"<br><span class=g>"+b+"</span>" if b else ""}</div>'
-fonte=lambda t: f'<div class="a s" style="left:82px;right:80px;top:1112px;font-size:25px;line-height:1.35;opacity:.9">Fonte: {t}</div>'   # toda lâmina com dado ou afirmação leva fonte
+fonte=lambda t: f'<div class="a s" style="left:82px;right:80px;top:1112px;font-size:25px;line-height:1.35;opacity:.9">Fonte: {t}</div>'
+barra=lambda rotulo,valor,cor="#14F7A1",top=440: f'''<div class="a" style="left:80px;right:80px;top:{top}px"><div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:42px;font-weight:650">{rotulo}</span><span class="t" style="font-size:96px;color:{cor}">{valor}%</span></div>
+<div style="height:44px;border-radius:22px;background:rgba(255,255,255,.09);margin-top:14px"><div style="height:44px;border-radius:22px;width:{valor}%;background:{cor}"></div></div></div>'''
 item=lambda t,n: f'<div style="display:flex;align-items:center;gap:32px;font-size:46px;font-weight:650;line-height:1.22"><span class="n">{n}</span><span>{t}</span></div>'
 exec(compile(open(f"{SAIDA}/laminas.py",encoding="utf-8").read(),"laminas.py","exec"))  # define L com as funções acima
 N=len(L)
