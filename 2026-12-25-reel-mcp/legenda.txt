@@ -1,0 +1,15 @@
+O MCP acabou com a sessão. Desde a especificação de julho de 2026, cada pedido já leva o que o servidor precisa saber.
+
+O handshake inicial e o ID de sessão saíram. Qualquer instância pode responder, atrás de um balanceador simples.
+
+E se a ferramenta precisa guardar estado? Ela cria um identificador, e o modelo devolve esse identificador na próxima chamada.
+
+Estou estudando isso agora. E você, já criou um servidor MCP? Me conta nos comentários.
+
+Meus projetos: pedroffranco.com
+
+Fonte: blog oficial do MCP, especificação 2026-07-28 (blog.modelcontextprotocol.io).
+
+Narração feita com um clone de IA da minha própria voz.
+
+#mcp #inteligenciaartificial #agentesdeia #backend #desenvolvedor
