@@ -8,4 +8,4 @@
 | 3 | Fev. 2026: 83% com agente; cerca de 86% sem agente detectado |
 | 4 | O número de agentes é um mínimo. O relatório não diz quem revisou nem se o cálculo usa todos os PRs abertos |
 
-A lâmina 5 é uma pergunta de opinião.
+As fontes vão na legenda e na capa, não em cada lâmina. A lâmina 5 é uma pergunta de opinião.
